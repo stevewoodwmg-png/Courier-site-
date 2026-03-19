@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftLogistics | Professional Courier</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <h1>Swift<span>Logistics</span></h1>
+    </nav>
+
+    <div class="hero">
+        <h2>Track Your Shipment</h2>
+        <p>Enter your 8-digit tracking ID below</p>
+        
+        <div class="search-box">
+            <input type="text" id="trackingInput" placeholder="e.g. SWIFT123">
+            <button onclick="trackPackage()">Track Now</button>
+        </div>
+
+        <div id="resultArea" class="result-card hidden">
+          <div class="map-container">
+    <div class="line"></div>
+    <div class="dot" id="dot-origin"><span>Origin</span></div>
+    <div class="dot" id="dot-mid"><span>In Transit</span></div>
+    <div class="dot" id="dot-dest"><span>Dest.</span></div>
+    <div class="plane-icon" id="plane">✈️</div>
+</div>
+
+            <div class="status-header">
+                <h3 id="statusText">In Transit</h3>
+                <span id="trackingIDDisplay">#SWIFT123</span>
+            </div>
+            <div class="details">
+                <p><strong>Origin:</strong> <span id="originText">Lagos, NG</span></p>
+                <p><strong>Destination:</strong> <span id="destText">London, UK</span></p>
+                <p><strong>Estimated Delivery:</strong> <span id="dateText">March 25, 2026</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<hr> <div id="adminPanel" class="admin-panel hidden">
+    </div>
+
+<div style="text-align: center; margin-bottom: 50px;">
+    <button onclick="showAdminLogin()" style="background:none; border:none; color:#ccc; cursor:pointer;">Staff Login</button>
+</div>
+
+    <h3>Admin: Create New Shipment</h3>
+    <input type="text" id="newID" placeholder="New Tracking ID (e.g. ABC456)">
+    <input type="text" id="newOrigin" placeholder="Origin City">
+    <input type="text" id="newDest" placeholder="Destination City">
+    <select id="newStatus">
+        <option value="Pending">Pending</option>
+        <option value="In Transit">In Transit</option>
+        <option value="Delivered">Delivered</option>
+    </select>
+    <button onclick="addPackage()" class="admin-btn">Add to System</button>
+    <div class="invoice-section">
+    <button onclick="generateInvoice()" class="print-btn">📥 Download Invoice</button>
+</div>
+
+</div>
+
+</html>
